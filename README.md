@@ -76,26 +76,6 @@ Preview production build:
 npm run preview
 ```
 
-## 📁 Project Structure
-
-```
-voltorb-flip/
-├── src/                    # Frontend source code
-│   ├── assets/            # Game sprites and images
-│   ├── api.ts             # API client functions
-│   ├── index.ts           # Main game logic
-│   ├── logout.ts          # Logout functionality
-│   └── types.d.ts         # TypeScript type definitions
-├── server/                 # Backend server
-│   ├── data/              # JSON data files (users, coins)
-│   └── index.js           # Express server and API routes
-├── index.html             # Main game page
-├── login.html             # Login/registration page
-├── package.json            # Project dependencies and scripts
-├── tsconfig.json          # TypeScript configuration
-└── vite.config.js         # Vite configuration
-```
-
 ## 🔌 API Endpoints
 
 ### Authentication
@@ -141,16 +121,6 @@ voltorb-flip/
 - Sessions are used for authentication
 - **Important**: Change the session secret in `server/index.js` before deploying to production
 - Enable HTTPS and set `secure: true` in session cookies for production
-
-## 📝 License
-
-GPL-3.0-or-later
-
-## 👤 Author
-
-Samual Norman
-
-## 🙏 Acknowledgments
 
 - Frontend code based on the work by [Samual Norman](https://github.com/samualtnorman) - [voltorb-flip](https://github.com/samualtnorman/voltorb-flip)
 - Original VOLTORB Flip game from Pokémon HeartGold and SoulSilver
