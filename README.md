@@ -152,7 +152,7 @@ Samual Norman
 
 ## 🙏 Acknowledgments
 
-- Frontend code based on work by [Name/Username](link-to-repository-or-profile) - *please provide the name and link*
+- Frontend code based on the work by [Samual Norman](https://github.com/samualtnorman) - [voltorb-flip](https://github.com/samualtnorman/voltorb-flip)
 - Original VOLTORB Flip game from Pokémon HeartGold and SoulSilver
 - All game assets are property of Nintendo/Game Freak
 
