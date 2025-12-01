@@ -1,0 +1,166 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Courier New', monospace;
+	background-color: #29A56B;
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 20px;
+}
+
+.login-container {
+	width: 100%;
+	max-width: 400px;
+}
+
+.login-panel {
+	background: rgba(0, 0, 0, 0.8);
+	border: 3px solid #fff;
+	padding: 30px;
+	border-radius: 10px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.game-title {
+	color: #fff;
+	text-align: center;
+	font-size: 2em;
+	margin-bottom: 30px;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+	letter-spacing: 2px;
+}
+
+.form-section {
+	display: none;
+}
+
+.form-section.active {
+	display: block;
+}
+
+.form-section h2 {
+	color: #fff;
+	text-align: center;
+	margin-bottom: 20px;
+	font-size: 1.5em;
+}
+
+.input-group {
+	margin-bottom: 20px;
+}
+
+.input-group label {
+	display: block;
+	color: #fff;
+	margin-bottom: 8px;
+	font-size: 14px;
+	font-weight: bold;
+}
+
+.input-group input {
+	width: 100%;
+	padding: 12px;
+	border: 2px solid #fff;
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	font-family: 'Courier New', monospace;
+	font-size: 16px;
+	border-radius: 5px;
+	transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+	outline: none;
+	background: rgba(255, 255, 255, 0.2);
+	border-color: #ffd700;
+	box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.input-group input::placeholder {
+	color: rgba(255, 255, 255, 0.5);
+}
+
+.btn {
+	width: 100%;
+	padding: 12px;
+	border: 2px solid #fff;
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	font-family: 'Courier New', monospace;
+	font-size: 16px;
+	font-weight: bold;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.btn:hover {
+	background: rgba(255, 255, 255, 0.2);
+	border-color: #ffd700;
+	box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+	transform: translateY(-2px);
+}
+
+.btn:active {
+	transform: translateY(0);
+}
+
+.btn-primary {
+	background: rgba(41, 165, 107, 0.8);
+	border-color: #29A56B;
+}
+
+.btn-primary:hover {
+	background: rgba(41, 165, 107, 1);
+	border-color: #fff;
+}
+
+.error-message {
+	color: #ff6b6b;
+	font-size: 14px;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	min-height: 20px;
+	text-align: center;
+}
+
+.switch-form {
+	color: #fff;
+	text-align: center;
+	margin-top: 20px;
+	font-size: 14px;
+}
+
+.switch-form a {
+	color: #ffd700;
+	text-decoration: none;
+	font-weight: bold;
+	cursor: pointer;
+	transition: color 0.3s ease;
+}
+
+.switch-form a:hover {
+	color: #fff;
+	text-decoration: underline;
+}
+
+/* Loading state */
+.btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Voltorb Flip - Login</title>
+	<link rel="stylesheet" href="login.css">
+</head>
+<body>
+	<div class="login-container">
+		<div class="login-panel">
+			<h1 class="game-title"> VOLTORB FLIP </h1>
+			<div class="login-form-container">
+				<div id="login-form" class="form-section active">
+					<h2>Login</h2>
+					<form id="loginForm">
+						<div class="input-group">
+							<label for="login-username">Username:</label>
+							<input type="text" id="login-username" name="username" required autocomplete="username">
+						</div>
+						<div class="input-group">
+							<label for="login-password">Password:</label>
+							<input type="password" id="login-password" name="password" required autocomplete="current-password">
+						</div>
+						<div id="login-error" class="error-message"></div>
+						<button type="submit" class="btn btn-primary">Login</button>
+					</form>
+					<p class="switch-form">
+						Don't have an account? 
+						<a href="#" id="show-register">Register</a>
+					</p>
+				</div>
+
+				<div id="register-form" class="form-section">
+					<h2>Register</h2>
+					<form id="registerForm">
+						<div class="input-group">
+							<label for="register-username">Username:</label>
+							<input type="text" id="register-username" name="username" required autocomplete="username" minlength="3" maxlength="20">
+						</div>
+						<div class="input-group">
+							<label for="register-password">Password:</label>
+							<input type="password" id="register-password" name="password" required autocomplete="new-password" minlength="6">
+						</div>
+						<div class="input-group">
+							<label for="register-confirm">Confirm Password:</label>
+							<input type="password" id="register-confirm" name="confirmPassword" required autocomplete="new-password">
+						</div>
+						<div id="register-error" class="error-message"></div>
+						<button type="submit" class="btn btn-primary">Register</button>
+					</form>
+					<p class="switch-form">
+						Already have an account? 
+						<a href="#" id="show-login">Login</a>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script src="login.js"></script>
+</body>
+</html>
+
+

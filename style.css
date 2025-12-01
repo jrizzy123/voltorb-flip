@@ -1,0 +1,448 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    background: #2c3e50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+/* Game Info Panel */
+.game-info-panel {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #fff;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 200px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-label {
+    color: #fff;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.info-value {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    min-width: 60px;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.coin-digit, .level-digit {
+    width: 16px;
+    height: auto;
+    display: block;
+}
+
+/* Board Container */
+.board-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px;
+    border: 2px solid #fff;
+}
+
+.hints-row {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 2px;
+}
+
+.board-row {
+    display: flex;
+    gap: 2px;
+}
+
+/* Hint Panels */
+.hint-panel {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url('assets/frame/frame.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.hint-panel.hint-row {
+    background-image: url('assets/frame/frame.png');
+}
+
+.hint-panel.hint-col {
+    background-image: url('assets/frame/frame.png');
+}
+
+/* Color hint panels based on position (matching original game colors)
+   Pattern: Orange (0), Green (1), Orange (0), Blue (2), Green/Purple (1) */
+.hint-panel[data-row="0"] {
+    background-image: url('assets/frame/hover_0.png');
+}
+
+.hint-panel[data-row="1"] {
+    background-image: url('assets/frame/hover_1.png');
+}
+
+.hint-panel[data-row="2"] {
+    background-image: url('assets/frame/hover_0.png');
+}
+
+.hint-panel[data-row="3"] {
+    background-image: url('assets/frame/hover_2.png');
+}
+
+.hint-panel[data-row="4"] {
+    background-image: url('assets/frame/hover_1.png');
+}
+
+.hint-panel[data-col="0"] {
+    background-image: url('assets/frame/hover_0.png');
+}
+
+.hint-panel[data-col="1"] {
+    background-image: url('assets/frame/hover_1.png');
+}
+
+.hint-panel[data-col="2"] {
+    background-image: url('assets/frame/hover_0.png');
+}
+
+.hint-panel[data-col="3"] {
+    background-image: url('assets/frame/hover_2.png');
+}
+
+.hint-panel[data-col="4"] {
+    background-image: url('assets/frame/hover_1.png');
+}
+
+.corner-hint {
+    width: 60px;
+    height: 60px;
+    background: transparent;
+}
+
+.hint-sum-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.hint-voltorb-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+}
+
+.hint-number {
+    width: 16px;
+    height: auto;
+    display: block;
+}
+
+.hint-number-digit {
+    width: 16px;
+    height: auto;
+    display: inline-block;
+    margin-right: 1px;
+}
+
+.hint-sum-container,
+.hint-voltorb-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.voltorb-icon {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+/* Cards */
+.card {
+    width: 60px;
+    height: 60px;
+    background-image: url('assets/tile/blank.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    position: relative;
+    transition: none;
+}
+
+.card:hover:not(.flipped):not(.memo-0):not(.memo-1):not(.memo-2):not(.memo-3):not(.memo-s) {
+    background-image: url('assets/tile/hover.png');
+}
+
+.card.flipped {
+    cursor: default;
+}
+
+.card.flipped.number-1 {
+    background-image: url('assets/tile/1.png');
+}
+
+.card.flipped.number-2 {
+    background-image: url('assets/tile/2.png');
+}
+
+.card.flipped.number-3 {
+    background-image: url('assets/tile/3.png');
+}
+
+.card.flipped.voltorb {
+    background-image: url('assets/tile/voltorb.png');
+}
+
+/* Memo states */
+.card.memo-0 {
+    background-image: url('assets/tile/memo_0.png');
+}
+
+.card.memo-1 {
+    background-image: url('assets/tile/memo_1.png');
+}
+
+.card.memo-2 {
+    background-image: url('assets/tile/memo_2.png');
+}
+
+.card.memo-3 {
+    background-image: url('assets/tile/memo_3.png');
+}
+
+.card.memo-s {
+    background-image: url('assets/tile/memo_3.png');
+}
+
+/* Control Panel */
+.control-panel {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.1s;
+}
+
+.control-btn:hover {
+    transform: scale(1.05);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.control-btn img {
+    display: block;
+    width: auto;
+    height: auto;
+}
+
+.memo-btn img {
+    width: 120px;
+    height: auto;
+}
+
+.quit-btn img {
+    width: 80px;
+    height: auto;
+}
+
+/* Memo Overlay */
+.memo-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.memo-overlay.hidden {
+    display: none;
+}
+
+.memo-panel {
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid #fff;
+    padding: 20px;
+    max-width: 400px;
+    color: #fff;
+}
+
+.memo-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.memo-close-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.memo-close-btn:hover img {
+    content: url('assets/button/memo/close_press.png');
+}
+
+.memo-content {
+    line-height: 1.6;
+}
+
+/* Game Over Overlay */
+.game-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.game-overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid #fff;
+    padding: 30px;
+    text-align: center;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-width: 300px;
+}
+
+#overlay-image {
+    width: 200px;
+    height: 200px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+#overlay-title {
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#overlay-message {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.overlay-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.overlay-btn:hover {
+    transform: scale(1.05);
+}
+
+.overlay-btn:active {
+    transform: scale(0.95);
+}
+
+.overlay-btn img {
+    display: block;
+    width: 100px;
+    height: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+    .card, .hint-panel {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .corner-hint {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .hint-number {
+        width: 14px;
+    }
+    
+    .voltorb-icon {
+        width: 14px;
+        height: 14px;
+    }
+}
